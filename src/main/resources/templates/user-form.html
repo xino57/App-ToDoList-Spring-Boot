@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<div th:replace="~{fragments :: layoutCentered(~{::content})}">
+    <div th:fragment="content">
+        <h1 class="h3 mb-3" th:text="${formTitle}">Utilisateur</h1>
+
+        <form th:action="${formAction}" th:object="${user}" method="post" class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Username</label>
+                <input class="form-control" type="text" th:field="*{username}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Nom complet</label>
+                <input class="form-control" type="text" th:field="*{fullName}">
+            </div>
+
+            <div class="col-12 d-flex gap-2">
+                <button class="btn btn-primary" type="submit">Enregistrer</button>
+                <a class="btn btn-secondary" href="/users">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

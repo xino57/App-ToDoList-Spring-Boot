@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<div th:replace="~{fragments :: layoutCentered(~{::content})}">
+    <div th:fragment="content">
+        <h1 class="h3 mb-3">
+            Task #<span th:text="${task != null ? task.id : 'N/A'}"></span>
+        </h1>
+
+        <div class="d-flex gap-2 mb-3">
+            <a class="btn btn-outline-secondary" href="/">Accueil</a>
+            <a class="btn btn-outline-dark" href="/users">Users</a>
+            <a class="btn btn-outline-dark" href="/tasks">Tasks</a>
+
+            <span class="flex-grow-1"></span>
+            <a th:if="${task != null}" th:href="|/tasks/${task.id}/edit|" class="btn btn-primary">Modifier</a>
+            <form th:if="${task != null}" th:action="|/tasks/${task.id}/toggle|" method="post" class="d-inline">
+                <button class="btn btn-sm" th:classappend="${task.done} ? 'btn-outline-secondary' : 'btn-outline-success'">
+                    <span th:text="${task.done} ? 'Marquer non fait' : 'Marquer fait'"></span>
+                </button>
+            </form>
+            <form th:if="${task != null}" th:action="|/tasks/${task.id}/delete|" method="post" class="d-inline"
+                  onsubmit="return confirm('Supprimer cette tâche ?')">
+                <button class="btn btn-outline-danger btn-sm">Supprimer</button>
+            </form>
+        </div>
+
+        <div th:if="${task == null}" class="alert alert-warning">Tâche introuvable.</div>
+        <div th:unless="${task == null}">
+            <p><strong>Titre:</strong> <span th:text="${task.title}"></span></p>
+            <p><strong>Description:</strong> <span th:text="${task.description}"></span></p>
+            <p><strong>Utilisateur:</strong> <span th:text="${task.user != null ? task.user.fullName : '-'}"></span></p>
+            <p><strong>Échéance:</strong>
+                <span th:text="${task.dueDate != null ? #temporals.format(task.dueDate, 'yyyy-MM-dd') : '-'}"></span></p>
+            <p><strong>Fait:</strong> <span th:text="${task.done} ? 'Oui' : 'Non'"></span></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

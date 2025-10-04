@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<div th:replace="~{fragments :: layoutCentered(~{::content})}">
+    <div th:fragment="content">
+        <h1 class="h3 mb-3">
+            User #<span th:text="${user != null ? user.id : 'N/A'}"></span>
+        </h1>
+
+        <div class="d-flex gap-2 mb-3">
+            <a class="btn btn-outline-secondary" href="/">Accueil</a>
+            <a class="btn btn-primary" href="/users">Users</a>
+            <a class="btn btn-outline-dark" href="/tasks">Tasks</a>
+            <span class="flex-grow-1"></span>
+            <a th:if="${user != null}" th:href="|/users/${user.id}/edit|" class="btn btn-primary btn-sm">Modifier</a>
+        </div>
+
+        <div th:if="${user == null}" class="alert alert-warning">Utilisateur introuvable.</div>
+        <div th:unless="${user == null}">
+            <p><strong>Username:</strong> <span th:text="${user.username}"></span></p>
+            <p><strong>Nom complet:</strong> <span th:text="${user.fullName}"></span></p>
+
+            <h2 class="h5 mt-4">Tasks</h2>
+            <ul class="mb-0">
+                <li th:each="t : ${user.tasks}">
+                    <a th:href="|/tasks/${t.id}|" th:text="${t.title}"></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+</body>
+</html>

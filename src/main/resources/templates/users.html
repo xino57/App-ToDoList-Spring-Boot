@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<div th:replace="~{fragments :: layoutCentered(~{::content})}">
+    <div th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0">Users</h1>
+
+            <a class="btn btn-primary" href="/users/new">+ Nouveau</a>
+        </div>
+
+        <div class="d-flex gap-2 mb-3">
+            <a class="btn btn-outline-secondary" href="/">Accueil</a>
+            <a class="btn btn-primary" href="/users">Users</a>
+            <a class="btn btn-outline-dark" href="/tasks">Tasks</a>
+        </div>
+
+        <table class="table table-striped align-middle">
+            <thead>
+            <tr><th>ID</th><th>Username</th><th>Full name</th><th class="text-end">Actions</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.id}"></td>
+                <td th:text="${u.username}"></td>
+                <td th:text="${u.fullName}"></td>
+                <td class="text-end">
+                    <a th:href="|/users/${u.id}|" class="btn btn-sm btn-outline-secondary">Détail</a>
+                    <form th:action="|/users/${u.id}/delete|" method="post" class="d-inline"
+                          onsubmit="return confirm('Supprimer cet utilisateur ?')">
+                        <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
